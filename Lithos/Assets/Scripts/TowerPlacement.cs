@@ -14,10 +14,18 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     [SerializeField] private IOSHaptics IosHaptics;
     [SerializeField] private CashManager cashManager;
 
+    [SerializeField] private LayerMask blockedLayers;
+    [SerializeField] private float towerRadius = 0.5f;
+
     private GameObject towerPreview;
     private Vector2 pointerPosition;
     private bool isDragging = false;
     private float towerRange;
+
+    private SpriteRenderer previewRenderer;
+    private SpriteRenderer rangeRenderer;
+    private Color previewColor;
+    private Color rangeColor;
 
     void Awake()
     {
@@ -37,6 +45,11 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         Transform rangeIndicator = towerPreview.transform.Find("RangeIndicator");
         rangeIndicator.localScale = new Vector3(towerRange * 2.0f, towerRange*2.0f, 1.0f);
 
+        previewRenderer = towerPreview.GetComponent<SpriteRenderer>();
+        rangeRenderer = rangeIndicator.GetComponent<SpriteRenderer>();
+        previewColor = previewRenderer.color;
+        rangeColor = rangeRenderer.color;
+
         IosHaptics.Light();
     }
 
@@ -48,17 +61,21 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     public void OnPointerUp(PointerEventData eventData)
     {
         isDragging = false;
-        
-        if (cashManager.Transaction(10f))
+
+        Vector3 worldPosition = mainCamera.ScreenToWorldPoint(new Vector3(pointerPosition.x, pointerPosition.y, 10f));
+
+        worldPosition.z = 0f;
+
+        if (CanPlaceTower(worldPosition) && cashManager.Transaction(10f))
         {
-            Vector3 worldPosition = mainCamera.ScreenToWorldPoint(new Vector3(pointerPosition.x, pointerPosition.y, 10f));
-
-            worldPosition.z = 0f;
-
             GameObject placedTower = Instantiate(towerPrefab, worldPosition, Quaternion.identity);
-        }
 
-        IosHaptics.Medium();
+            IosHaptics.Medium();
+        }
+        else
+        {
+            IosHaptics.Heavy();
+        }
 
         Destroy(towerPreview);
         towerPreview = null;
@@ -76,5 +93,27 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         worldPosition.z = 0f;
 
         towerPreview.transform.position = worldPosition;
+
+        if (CanPlaceTower(worldPosition))
+        {
+            previewRenderer.color = previewColor;
+            rangeRenderer.color = rangeColor;
+        }
+        else
+        {
+            previewRenderer.color = new Color(1f, 0f, 0f, previewColor.a);
+            rangeRenderer.color = new Color(1f, 0f, 0f, rangeColor.a);
+        }
+    }
+
+    bool CanPlaceTower(Vector3 worldPosition)
+    {
+
+        if (Physics2D.OverlapCircle(worldPosition, towerRadius, blockedLayers))
+        {
+            return false;
+        }
+
+        return true;
     }
 }
