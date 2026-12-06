@@ -17,11 +17,14 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     private GameObject towerPreview;
     private Vector2 pointerPosition;
     private bool isDragging = false;
+    private float towerRange;
 
     void Awake()
     {
         cashManager = cashManager.GetComponent<CashManager>();
         IosHaptics = IosHaptics.GetComponent<IOSHaptics>();
+
+        towerRange = towerPrefab.GetComponent<TowerAttack>().range;
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -30,7 +33,10 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         pointerPosition = eventData.position;
 
         towerPreview = Instantiate(towerPreviewPrefab);
-        
+
+        Transform rangeIndicator = towerPreview.transform.Find("RangeIndicator");
+        rangeIndicator.localScale = new Vector3(towerRange * 2.0f, towerRange*2.0f, 1.0f);
+
         IosHaptics.Light();
     }
 
