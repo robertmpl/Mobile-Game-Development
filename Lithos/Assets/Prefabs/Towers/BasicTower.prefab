@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -7037616601161521693}
   - component: {fileID: 2864103957216483910}
   - component: {fileID: 5473829104738291056}
+  - component: {fileID: 3917462058173946281}
   m_Layer: 7
   m_Name: BasicTower
   m_TagString: Untagged
@@ -342,3 +343,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerSelect
   rangeIndicator: {fileID: 6150938274610385927}
+--- !u!114 &3917462058173946281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67787676562317095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2f743e51d6488ca20dea1e2ce172eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerUpgrades
+  upgrades:
+  - cost: 20
+    damageIncrease: 1
+    fireRateChange: -0.1
+    rangeIncrease: 0.5
+  - cost: 35
+    damageIncrease: 1
+    fireRateChange: -0.1
+    rangeIncrease: 0.5
+  - cost: 50
+    damageIncrease: 2
+    fireRateChange: -0.15
+    rangeIncrease: 0.5
+  - cost: 75
+    damageIncrease: 3
+    fireRateChange: -0.15
+    rangeIncrease: 1
+  currentUpgrade: 0

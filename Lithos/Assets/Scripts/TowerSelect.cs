@@ -13,9 +13,7 @@ public class TowerSelect : MonoBehaviour, IPointerClickHandler
 
     void Start()
     {
-        float range = GetComponent<TowerAttack>().range;
-
-        rangeIndicator.transform.localScale = new Vector3(range * 2.0f, range * 2.0f, 1.0f);
+        UpdateRange();
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -26,5 +24,12 @@ public class TowerSelect : MonoBehaviour, IPointerClickHandler
     public void ShowRange(bool showRange)
     {
         rangeIndicator.SetActive(showRange);
+    }
+
+    public void UpdateRange()
+    {
+        float range = GetComponent<TowerAttack>().range;
+
+        rangeIndicator.transform.localScale = new Vector3(range * 2.0f, range * 2.0f, 1.0f);
     }
 }
