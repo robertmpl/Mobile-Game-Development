@@ -13,7 +13,7 @@ public class BaseHealth : MonoBehaviour
     {
         baseHealth = baseHealth - damage;
 
-        healthText.text = "Health: " +baseHealth;
+        healthText.text = baseHealth.ToString("F0");
 
         if (baseHealth <= 0)
         {
@@ -26,7 +26,7 @@ public class BaseHealth : MonoBehaviour
     {
         baseHealth = baseHealth + healthGain;
 
-        healthText.text = "Health: " +baseHealth;
+        healthText.text = baseHealth.ToString("F0");
     }
 
     public void ReturnToMainMenu()

@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class WaveManager : MonoBehaviour
 {
@@ -12,8 +13,13 @@ public class WaveManager : MonoBehaviour
 
     [SerializeField] private GameObject nextWaveButton;
     [SerializeField] private GameObject levelCompletedPanel;
+    [SerializeField] private Button autoSkipButton;
     [SerializeField] private TMP_Text autoSkipText;
-    public bool autoSkipWaves = true;
+
+    [SerializeField] private Sprite tickSprite;
+    [SerializeField] private Sprite crossSprite;
+
+    public bool autoSkipWaves = false;
 
     private int currentWave = 0;
     private int aliveEnemies = 0;
@@ -76,11 +82,11 @@ public class WaveManager : MonoBehaviour
 
         if (autoSkipWaves)
         {
-            autoSkipText.text = "Auto Skip: On";
+            autoSkipButton.image.sprite = tickSprite;
         }
         else
         {
-            autoSkipText.text = "Auto Skip: Off";
+            autoSkipButton.image.sprite = crossSprite;
         }
     }
 
