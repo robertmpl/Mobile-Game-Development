@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class TowerAttack : MonoBehaviour
 {
-    [SerializeField] private float damage = 1f;
-    [SerializeField] private float fireRate = 1f;
-    [SerializeField] private float range = 5f;
+    public float damage = 1f;
+    public float fireRate = 1f;
+    public float range = 5f;
 
     private GameObject target;
     
