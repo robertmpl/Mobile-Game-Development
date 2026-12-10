@@ -29,7 +29,12 @@ public class WaveManager : MonoBehaviour
 
     public void StartNextWave()
     {
-        if (waveInProgress || currentWave >= waves.Length)
+        if (waveInProgress)
+        {
+            return;
+        }
+
+        if (currentWave >= waves.Length)
         {
             levelCompletedPanel.SetActive(true);
             return;
