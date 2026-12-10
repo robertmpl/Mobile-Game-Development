@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class TowerAttack : MonoBehaviour
 {
-    [SerializeField] private float damage = 1f;
-    [SerializeField] private float fireRate = 1f;
-    [SerializeField] private float range = 5f;
+    public float damage = 1f;
+    public float fireRate = 1f;
+    public float range = 5f;
 
     private GameObject target;
     
@@ -50,7 +50,7 @@ public class TowerAttack : MonoBehaviour
         Vector2 enemyDirection = target.transform.position - transform.position;
         float angle = Mathf.Atan2(enemyDirection.y, enemyDirection.x) * Mathf.Rad2Deg;
 
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        transform.rotation = Quaternion.Euler(0f, 0f, angle-90f);
     }
 
     void Update()

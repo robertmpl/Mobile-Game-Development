@@ -3,7 +3,10 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private float health = 10f;
-    
+    [SerializeField] private float cashReward = 1f;
+
+    public bool isDead = false;
+
     private GameObject waveManager;
     private GameObject cashManager;
     
@@ -15,11 +18,17 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (isDead)
+        {
+            return;
+        }
+
         health = health - damage;
-        cashManager.GetComponent<CashManager>().AddCash(1f);
 
         if (health <= 0)
         {
+            isDead = true;
+            cashManager.GetComponent<CashManager>().AddCash(cashReward);
             waveManager.GetComponent<WaveManager>().EnemyDestroyed();
             Destroy(gameObject);
         }
