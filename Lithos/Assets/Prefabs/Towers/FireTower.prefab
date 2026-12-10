@@ -110,7 +110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   damage: 1
   fireRate: 1
-  range: 5
+  range: 2
 --- !u!58 &2864103957216483910
 CircleCollider2D:
   m_ObjectHideFlags: 0

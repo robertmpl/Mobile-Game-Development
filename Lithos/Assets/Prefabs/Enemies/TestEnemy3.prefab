@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c2ffbbb4eba4f76a944e75bc90d7e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  enemySpeed: 3
+  enemySpeed: 2
 --- !u!114 &2793154924810423564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,4 +118,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a37b388d7ab24948a6c0acc2121bf2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  health: 15
+  health: 10
