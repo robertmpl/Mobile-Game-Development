@@ -17,6 +17,8 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     [SerializeField] private LayerMask blockedLayers;
     [SerializeField] private float towerRadius = 0.5f;
 
+    [SerializeField] private float towerCost = 10f;
+
     private GameObject towerPreview;
     private Vector2 pointerPosition;
     private bool isDragging = false;
@@ -66,7 +68,7 @@ public class TowerPlacement : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
         worldPosition.z = 0f;
 
-        if (CanPlaceTower(worldPosition) && cashManager.Transaction(10f))
+        if (CanPlaceTower(worldPosition) && cashManager.Transaction(towerCost))
         {
             GameObject placedTower = Instantiate(towerPrefab, worldPosition, Quaternion.identity);
 

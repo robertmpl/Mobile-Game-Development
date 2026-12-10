@@ -1,22 +1,22 @@
-using UnityEngine;
-using TMPro;
+// using UnityEngine;
+// using TMPro;
 
-public class TowerPanel : MonoBehaviour
-{
-    private bool towerPanelOpen = true;
+// public class TowerPanel : MonoBehaviour
+// {
+//     private bool towerPanelOpen = true;
 
-    [SerializeField] private GameObject towerPanel;
+//     [SerializeField] private GameObject towerPanel;
 
-    public void ToggleTowerPanel()
-    {
-        if (towerPanelOpen)
-        {
-            towerPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(-125f, 0f);
-        } else
-        {
-            towerPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(125f, 0f);
-        }
+//     public void ToggleTowerPanel()
+//     {
+//         if (towerPanelOpen)
+//         {
+//             towerPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(-125f, 0f);
+//         } else
+//         {
+//             towerPanel.GetComponent<RectTransform>().anchoredPosition = new Vector2(125f, 0f);
+//         }
 
-        towerPanelOpen = !towerPanelOpen;
-    }
-}
+//         towerPanelOpen = !towerPanelOpen;
+//     }
+// }

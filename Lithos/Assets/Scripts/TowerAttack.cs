@@ -50,7 +50,7 @@ public class TowerAttack : MonoBehaviour
         Vector2 enemyDirection = target.transform.position - transform.position;
         float angle = Mathf.Atan2(enemyDirection.y, enemyDirection.x) * Mathf.Rad2Deg;
 
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        transform.rotation = Quaternion.Euler(0f, 0f, angle-90f);
     }
 
     void Update()
