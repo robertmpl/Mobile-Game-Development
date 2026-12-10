@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] public float enemySpeed = 1.0f;
+    [SerializeField] private float baseDamage = 1f;
     private WaveManager waveManager;
     private EnemyPath enemyPath;
     private BaseHealth baseHealth;
@@ -31,7 +32,7 @@ public class EnemyMovement : MonoBehaviour
             if (!enemyHealth.isDead)
             {
                 enemyHealth.isDead = true;
-                baseHealth.DamageBase(1f);
+                baseHealth.DamageBase(baseDamage);
                 waveManager.EnemyDestroyed();
             }
             Destroy(gameObject);

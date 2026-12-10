@@ -20,6 +20,32 @@ public class SettingsPanel : MonoBehaviour
         Time.timeScale = 1;
     }
 
+    void OnApplicationPause(bool isPaused)
+    {
+        if (isPaused)
+        {
+            PauseGame();
+        }
+    }
+
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            PauseGame();
+        }
+    }
+
+    void PauseGame()
+    {
+        if (Time.timeScale == 0)
+        {
+            return;
+        }
+
+        SettingsPanelOpen();
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

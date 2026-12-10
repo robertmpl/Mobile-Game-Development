@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   enemySpeed: 3
+  baseDamage: 1
 --- !u!114 &2793154924810423564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,3 +120,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   health: 5
+  cashReward: 5

@@ -108,8 +108,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6881bb281d74890a3e93ab78b9b296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damage: 9
-  fireRate: 3
+  damage: 10
+  fireRate: 2
   range: 4
 --- !u!58 &2864103957216483910
 CircleCollider2D:
@@ -173,22 +173,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerUpgrades
   upgrades:
-  - cost: 20
-    damageIncrease: 1
-    fireRateChange: -0.1
-    rangeIncrease: 0.5
-  - cost: 35
-    damageIncrease: 1
-    fireRateChange: -0.1
-    rangeIncrease: 0.5
   - cost: 50
-    damageIncrease: 2
-    fireRateChange: -0.15
-    rangeIncrease: 0.5
+    damageIncrease: 0
+    fireRateChange: -0.25
+    rangeIncrease: 0
   - cost: 75
-    damageIncrease: 3
-    fireRateChange: -0.15
-    rangeIncrease: 1
+    damageIncrease: 0
+    fireRateChange: 0
+    rangeIncrease: 0.5
+  - cost: 100
+    damageIncrease: 10
+    fireRateChange: 0
+    rangeIncrease: 0
+  - cost: 150
+    damageIncrease: 0
+    fireRateChange: -0.25
+    rangeIncrease: 0
   currentUpgrade: 0
 --- !u!1 &6150938274610385927
 GameObject:
